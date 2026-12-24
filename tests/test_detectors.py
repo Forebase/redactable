@@ -43,6 +43,24 @@ def test_phone():
     assert "+447911123456" in vals or "07123456789" in vals
 
 
+def test_phone_regex_does_not_consume_unbalanced_leading_paren():
+    from redactable.detectors.regexes import RE_PHONE
+
+    assert [m.group(0) for m in RE_PHONE.finditer("phone (07123456789")] == [
+        "07123456789"
+    ]
+    assert [m.group(0) for m in RE_PHONE.finditer("phone (020 7946 0958")] == [
+        "020 7946 0958"
+    ]
+    # Balanced parentheses and country codes are still kept.
+    assert [m.group(0) for m in RE_PHONE.finditer("phone (020) 7946 0958")] == [
+        "(020) 7946 0958"
+    ]
+    assert [m.group(0) for m in RE_PHONE.finditer("+44 7911 123456")] == [
+        "+44 7911 123456"
+    ]
+
+
 def test_entropy():
     likely = "sk_live_9aGQ2d1ZbQk81Y2U5YjRjY2QxY2E5ZWFm"  # base64-ish
     text = f"api key: {likely}"

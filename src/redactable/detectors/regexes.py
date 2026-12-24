@@ -103,7 +103,7 @@ except Exception:  # pragma: no cover
 RE_PHONE = re.compile(
     r"""
     (?:\+\d{1,3}[\s-]?)?      # optional country code
-    (?:\(?\d{2,4}\)?[\s-]?)?  # optional area code
+    (?:(?:\(\d{2,4}\)|\d{2,4})[\s-]?)?  # optional area code
     \d{3,4}[\s-]?\d{3,4}      # subscriber number
     """,
     re.VERBOSE,
